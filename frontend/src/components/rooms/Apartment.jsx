@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Navbar } from '../layout/Navbar';
 import { Footer } from '../layout/Footer';
+import { openBooking } from '../config/booking';
 
 // Mapeo de datos para la residencia Apartment (Luz 1)
 const apartmentRooms = [
@@ -175,11 +176,6 @@ function RoomCard({ room, onOpenLightbox, onReserveClick }) {
 }
 
 export function Apartment({ lang = 'ES', setLang = () => {}, navigate }) {
-  const [adults, setAdults] = useState(2);
-  const [childrenCount, setChildrenCount] = useState(0);
-  const [checkIn, setCheckIn] = useState('');
-  const [checkOut, setCheckOut] = useState('');
-
   // Estado del Modal Lightbox
   const [lightbox, setLightbox] = useState({
     isOpen: false,
@@ -245,13 +241,6 @@ export function Apartment({ lang = 'ES', setLang = () => {}, navigate }) {
     else window.location.href = '/habitaciones';
   };
 
-  const scrollToReservas = () => {
-    const section = document.getElementById('reservas');
-    if (section) {
-      section.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   return (
     <div className="min-h-screen bg-[#F9F8F5] text-[#28211A] overflow-x-hidden">
       
@@ -308,7 +297,7 @@ export function Apartment({ lang = 'ES', setLang = () => {}, navigate }) {
               key={room.id}
               room={room}
               onOpenLightbox={openLightbox}
-              onReserveClick={scrollToReservas}
+              onReserveClick={() => openBooking(room.id)}
             />
           ))}
         </div>
@@ -402,108 +391,9 @@ export function Apartment({ lang = 'ES', setLang = () => {}, navigate }) {
           </div>
         </section>
 
-        {/* 7. SECCIÓN "RESERVA TU ESTADÍA" */}
-        <section id="reservas" className="bg-[#F4F1EA] py-16 md:py-20 text-[#28211A]">
-          <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-center">
-              <div className="flex flex-col justify-center">
-                <h2 className="font-serif text-[#2C3E35] text-3xl sm:text-4xl lg:text-5xl font-normal leading-tight mb-4">
-                  Reserva tu estadía
-                </h2>
-                <p className="font-sans text-[#28211A]/80 text-sm sm:text-base lg:text-lg leading-relaxed max-w-md font-light">
-                  Conéctate con la esencia de la Patagonia en un ambiente cálido y natural.
-                </p>
-              </div>
-
-              <div className="bg-[#EFECE6] p-6 sm:p-8 border border-[#2C3E35]/10 flex flex-col gap-5">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block font-sans text-xs font-medium text-[#8C8377] uppercase tracking-wider mb-1.5">
-                      Fecha de entrada
-                    </label>
-                    <input
-                      type="date"
-                      value={checkIn}
-                      onChange={(e) => setCheckIn(e.target.value)}
-                      className="w-full bg-white border border-[#2C3E35]/15 px-3 py-2.5 font-sans text-sm text-[#28211A] focus:outline-none focus:border-[#2C3E35]"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block font-sans text-xs font-medium text-[#8C8377] uppercase tracking-wider mb-1.5">
-                      Fecha de salida
-                    </label>
-                    <input
-                      type="date"
-                      value={checkOut}
-                      onChange={(e) => setCheckOut(e.target.value)}
-                      className="w-full bg-white border border-[#2C3E35]/15 px-3 py-2.5 font-sans text-sm text-[#28211A] focus:outline-none focus:border-[#2C3E35]"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-2 gap-4 pt-1">
-                  <div>
-                    <label className="block font-sans text-xs font-medium text-[#8C8377] uppercase tracking-wider mb-1.5">
-                      Adultos
-                    </label>
-                    <div className="flex items-center border border-[#2C3E35]/15 bg-white">
-                      <button
-                        type="button"
-                        onClick={() => setAdults(Math.max(1, adults - 1))}
-                        className="px-3 py-2 text-[#2C3E35] font-bold hover:bg-black/5"
-                      >
-                        -
-                      </button>
-                      <span className="flex-1 text-center font-sans text-sm">{adults}</span>
-                      <button
-                        type="button"
-                        onClick={() => setAdults(adults + 1)}
-                        className="px-3 py-2 text-[#2C3E35] font-bold hover:bg-black/5"
-                      >
-                        +
-                      </button>
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="block font-sans text-xs font-medium text-[#8C8377] uppercase tracking-wider mb-1.5">
-                      Niños
-                    </label>
-                    <div className="flex items-center border border-[#2C3E35]/15 bg-white">
-                      <button
-                        type="button"
-                        onClick={() => setChildrenCount(Math.max(0, childrenCount - 1))}
-                        className="px-3 py-2 text-[#2C3E35] font-bold hover:bg-black/5"
-                      >
-                        -
-                      </button>
-                      <span className="flex-1 text-center font-sans text-sm">{childrenCount}</span>
-                      <button
-                        type="button"
-                        onClick={() => setChildrenCount(childrenCount + 1)}
-                        className="px-3 py-2 text-[#2C3E35] font-bold hover:bg-black/5"
-                      >
-                        +
-                      </button>
-                    </div>
-                  </div>
-                </div>
-
-                <button
-                  type="button"
-                  className="w-full bg-[#2C3E35] text-white font-sans text-sm font-medium py-3 hover:bg-[#1f2d26] transition-colors mt-2 cursor-pointer"
-                >
-                  Consultar disponibilidad
-                </button>
-              </div>
-            </div>
-          </div>
-        </section>
-
       </main>
 
-      {/* 8. MODAL LIGHTBOX EXPANDIDO A PANTALLA COMPLETA */}
+      {/* 7. MODAL LIGHTBOX EXPANDIDO A PANTALLA COMPLETA */}
       {lightbox.isOpen && (
         <div className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex flex-col justify-between p-6 text-white animate-fadeIn">
           <div className="flex justify-between items-center max-w-[1440px] w-full mx-auto">
@@ -564,7 +454,7 @@ export function Apartment({ lang = 'ES', setLang = () => {}, navigate }) {
         </div>
       )}
 
-      {/* 9. Footer */}
+      {/* 8. Footer */}
       <Footer />
     </div>
   );

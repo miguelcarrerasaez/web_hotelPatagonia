@@ -1,0 +1,10 @@
+$ORIGIN patagonia-house.com.
+$TTL 3600
+
+@   3600 IN MX 10 aspmx.l.google.com.
+@   3600 IN MX 20 alt1.aspmx.l.google.com.
+@   3600 IN MX 30 alt2.aspmx.l.google.com.
+@   3600 IN MX 40 aspmx2.googlemail.com.
+@   3600 IN MX 50 aspmx3.googlemail.com.
+@   3600 IN TXT "google-site-verification=7RAeME2OnXXdBOhvtUcvPNb0UL0jC-gAgyvnggnl7tU"
+@   3600 IN TXT "v=spf1 include:_spf.google.com ~all"
