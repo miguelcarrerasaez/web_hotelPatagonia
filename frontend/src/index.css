@@ -25,3 +25,7 @@
     @apply font-serif font-normal;
   }
 }
+
+html {
+  scroll-padding-top: 88px;
+}
